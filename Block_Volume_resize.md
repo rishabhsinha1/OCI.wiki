@@ -1,5 +1,7 @@
 ## At OCI Console , increase the block volume size 
 
+Verify in Server before increasing the volume
+
 ![image](https://github.com/user-attachments/assets/ed5f2f04-b307-4732-883c-14579e427718)
 ```
 oci bv volume update  --volume-id ocid1.volume.oc1.iad.abuwcljtamge5vgjl2clwaftugtldnsfgohessclzrpilo47p5y5j7zbtyvq --size-in-gbs 100
