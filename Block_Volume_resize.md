@@ -1,6 +1,6 @@
 ## At OCI Console , increase the block volume size 
 
-Verify in Server before increasing the volume
+## Verify in Server before increasing the volume
 
 ![image](https://github.com/user-attachments/assets/ed5f2f04-b307-4732-883c-14579e427718)
 ```
