@@ -106,8 +106,10 @@ But before running this command we have to make sure below configurations :
 
 1)	Check if the port number is added in the firewall list of second instance by running the command  firewall-cmd --list-ports
 
-Or run this command to add the port  firewall-cmd --zone=public --add-port=22/tcp
-
+Or run this command to add the port 
+```
+ firewall-cmd --zone=public --add-port=22/tcp
+```
 After this restart firewall
 
 ![image](https://github.com/user-attachments/assets/c60ae900-1126-4ddf-8532-cc7dfc2cecd7)
