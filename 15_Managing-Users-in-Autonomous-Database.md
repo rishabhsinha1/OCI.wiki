@@ -63,14 +63,18 @@ Here we have 5 types of connection strings –
 ### High (High Performance)
 
 •	**Description**: The "High" service level prioritizes maximum throughput and performance for intensive workloads.
+
 •	**Use Case**: Ideal for applications requiring high performance, such as large-scale data processing, complex queries, and heavy transactional operations.
+
 •	**Example**: "For instance, we used the 'High' service level for our monthly financial reporting, which involves processing large datasets with complex calculations, ensuring the process completes efficiently and quickly."
 
 
 ### Medium (Medium Performance)
 
 •	**Description**: The "Medium" service level provides a balanced performance suitable for mixed workloads.
+
 •	**Use Case**: Suitable for applications that need a balance between performance and resource utilization, such as regular business operations with moderate data processing needs.
+
 •	**Example**: "We configured our customer management system to use the 'Medium' service level to balance performance and cost, handling daily operations with moderate transaction loads effectively."
 
 
