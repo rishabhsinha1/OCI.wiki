@@ -148,12 +148,13 @@ Now we can see in the cloud that the user is created,
 
 For creating a group, we have to use “oci_identity_group” resource and run the command –
 
-~~ # Creating a group
+```
+ # Creating a group
 resource "oci_identity_group" "group1" {
   name = "tf-example-group1"
   description = "My new group for terraform"
 }
-
+```
 Now we have to run “terraform plan”, we will get this output –
 
 ![image](https://github.com/user-attachments/assets/3e232a27-229f-4905-a004-388d830a5c8b)
@@ -166,16 +167,18 @@ Now we can see in the cloud that the group is created,
 
 ![image](https://github.com/user-attachments/assets/ce28dcc8-4f02-4558-a1d3-d73b33de1fcf)
 
-~~Adding the specified user to the specified group
+
+Adding the specified user to the specified group
 
 For adding a user to a specified group, we have to use “oci_identity_user_group_membership” resource and run the command –
 
-~~ # Adding the specified user to the specified group
+```
+ # Adding the specified user to the specified group
 resource "oci_identity_user_group_membership" "user_group_membership" {
   group_id = oci_identity_group.group1.id
   user_id = oci_identity_user.user1.id
 }
-
+```
 Now we have to run “terraform plan”, we will get this output –
 
 ![image](https://github.com/user-attachments/assets/373b5113-4d53-4b4f-a24e-d9001661d190)
@@ -192,7 +195,8 @@ Now we can see in the cloud that the user is added in the group,
 
 Now for creating a policy , we have to use “oci_identity_policy” resource and run the command –
 
-~~ # Creating a policy
+```
+# Creating a policy
 resource "oci_identity_policy" "policy1" {
   #Required
   compartment_id = oci_identity_compartment.my_compartment.compartment_id
@@ -207,7 +211,7 @@ resource "oci_identity_policy" "policy1" {
 output "policy" {
   value = oci_identity_policy.policy1.id
 }
-
+```
 
 Now we have to run “terraform plan”, we will get this output –
 
@@ -232,7 +236,8 @@ Here we are creating a VCN with 2 subnets –
 
  Creating 2 availability domains for 2 subnets of VCN, for this we have to use “oci_identity_availability_domain” data source and run the command –
 
-~~ # Creating Availability Domains for different subnets of VCN
+```
+# Creating Availability Domains for different subnets of VCN
 
 data "oci_identity_availability_domain" "ad1" {
   compartment_id = var.tenancy_ocid
@@ -243,18 +248,19 @@ data "oci_identity_availability_domain" "ad2" {
   compartment_id = var.tenancy_ocid
   ad_number = 2
 }
-
+```
 
  Creating a VCN, first we need to configure it, for that we will use “oci_core_vcn” resource and run the command –
 
-~~ # Configuring VCN 
+```
+# Configuring VCN 
 resource "oci_core_vcn" "vcn1" {
   cidr_block = "10.3.0.0/16"
   dns_label = "vcn1"
   compartment_id = var.compartment_ocid
   display_name = "vcn1"
 }
-
+```
 
 ![image](https://github.com/user-attachments/assets/5d5067cc-d456-43fc-bb1a-fa138422e842)
 
@@ -265,7 +271,8 @@ resource "oci_core_vcn" "vcn1" {
 
  Creating 2 subnets, so for that we will use “oci_core_subnet” resource and run the command –
 
-~~ # Creating a subnet
+```
+# Creating a subnet
 
 # Creating 1st Subnet
 resource "oci_core_subnet" "example_subnet1" {
@@ -288,14 +295,14 @@ resource "oci_core_subnet" "example_subnet2" {
   compartment_id = var.compartment_ocid
   vcn_id = oci_core_vcn.vcn1.id
 }
-
+```
 
 ![image](https://github.com/user-attachments/assets/e33c715e-10b4-4c84-83cf-f9ca85a52ec0)
 
 
  Creating 2 route tables and attaching both subnets, so for that we will use “oci_core_route_table_attachment” resource and run the command –
-
-~~ # Creating a route table and attaching both subnets
+```
+ # Creating a route table and attaching both subnets
 resource "oci_core_route_table_attachment" "example_route_table_attachment1" {
   subnet_id = oci_core_subnet.example_subnet1.id
   route_table_id = oci_core_default_route_table.default_route_table.id
@@ -305,14 +312,14 @@ resource "oci_core_route_table_attachment" "example_route_table_attachment2" {
   subnet_id = oci_core_subnet.example_subnet2.id
   route_table_id = oci_core_default_route_table.default_route_table.id
 }
-
+```
 
 ![image](https://github.com/user-attachments/assets/1486cf69-aae4-4242-ae0d-504a11e68aa2)
 
 
  Creating a default route table, so for that we will use “oci_core_default_route_table” resource and run the command –
-
-~~ # Creating the default route table
+```
+# Creating the default route table
 resource "oci_core_default_route_table" "default_route_table" {
   manage_default_resource_id = oci_core_vcn.vcn1.default_route_table_id
   display_name = "defaultRouteTable"
@@ -323,14 +330,14 @@ resource "oci_core_default_route_table" "default_route_table" {
     network_entity_id = oci_core_internet_gateway.test_internet_gateway.id
   }
 }
-
+```
 
 ![image](https://github.com/user-attachments/assets/30009e23-c4c7-490a-a8d3-d78eae19ecd3)
 
 
  Creating a security list and adding ingress and egress rules, so for that we will use “oci_core_default_security_list” and run the command –
-
-~~ # Creating Security List
+```
+# Creating Security List
 resource "oci_core_default_security_list" "default_security_list" {
   manage_default_resource_id = oci_core_vcn.vcn1.default_security_list_id
   display_name = "defaultSecurityList"
@@ -351,9 +358,474 @@ resource "oci_core_default_security_list" "default_security_list" {
     }
   }
 }
-
+```
 
 ![image](https://github.com/user-attachments/assets/e30cb38d-0cd6-4792-ab13-7e94981617c7)
+
+Now when we run “terraform plan”, we will get the above outputs together and like this in last–
+
+![image](https://github.com/user-attachments/assets/a9fe8016-df34-4f33-a3b3-82f045deb698)
+
+After that we have to run “terraform apply”, we will get this output –
+
+![image](https://github.com/user-attachments/assets/8f04bf4c-915f-4202-b3d2-4eec292e1f0c)
+
+Now we can see in the cloud that the VCN, 2 subnets, Internet Gateway, 2 route tables, default route table,  security list is created –
+
+![image](https://github.com/user-attachments/assets/12dc460f-4295-470b-bfd5-abaeeacb5b07)
+
+## VCN Peering
+
+For creating a VCN peering(In our case of this VCN Peering , we will create 3 VCNs(vcn1, vcn2, vcn3) and we will peer vcn1 --> vcn3 and vcn2 --> vcn3)
+
+ Creating 3 VCNs , so for creating these VCNs we have to run the command –
+
+```
+# Creating 3 VCNs
+resource "oci_core_vcn" "vcn1" {
+  cidr_block = "10.3.1.0/24"
+  dns_label = "vcn1"
+  compartment_id = var.compartment_ocid
+  display_name = "vcn1"
+}
+
+resource "oci_core_vcn" "vcn2" {
+  cidr_block = "10.3.2.0/24"
+  dns_label = "vcn2"
+  compartment_id = var.compartment_ocid
+  display_name = "vcn2"
+}
+
+resource "oci_core_vcn" "vcn3" {
+  cidr_block = "10.3.3.0/24"
+  dns_label = "vcn3"
+  compartment_id = var.compartment_ocid
+  display_name = "vcn3"
+}
+```
+ Validating creation of VCN , for that we can run the command to get the output of VCN’s name –
+
+```# Getting the output of the VCN name after creation
+
+output "vcn1" {
+  value = oci_core_vcn.vcn1.display_name
+}
+
+output "vcn2" {
+  value = oci_core_vcn.vcn2.display_name
+}
+output "vcn3" {
+  value = oci_core_vcn.vcn3.display_name
+}
+```
+
+ Creating a Peer Id for using in Peering the VCNs, so for that we have to run the command –
+
+```
+# Peer id
+
+resource "oci_core_local_peering_gateway" "vcn3_gateway_vcn1" {
+  compartment_id = var.compartment_ocid
+  vcn_id = oci_core_vcn.vcn3.id
+
+  display_name = "vcn3_peering_vcn1"
+}
+
+resource "oci_core_local_peering_gateway" "vcn3_gateway_vcn2" {
+  compartment_id = var.compartment_ocid
+  vcn_id = oci_core_vcn.vcn3.id
+
+  display_name = "vcn3_peering_vcn2"
+}
+```
+ Peering VCN , for peering the vcn1 --> vcn3 and vcn2 --> vcn3, we have to run the command –
+
+```
+# Peering VCN
+
+resource "oci_core_local_peering_gateway" "vcn1_gateway" {
+  compartment_id = var.compartment_ocid
+  vcn_id = oci_core_vcn.vcn1.id
+
+  display_name = "vcn1_peering"
+  peer_id = oci_core_local_peering_gateway.vcn3_gateway_vcn1.id
+}
+
+resource "oci_core_local_peering_gateway" "vcn2_gateway" {
+  compartment_id = var.compartment_ocid
+  vcn_id = oci_core_vcn.vcn1.id
+
+  display_name = "vcn2_peering"
+  peer_id = oci_core_local_peering_gateway.vcn3_gateway_vcn2.id
+}
+```
+ Getting the output of the local peering gateway created , for that we have to run the command –
+
+```data "oci_core_local_peering_gateways" "peering_gateways" {
+  compartment_id = var.compartment_ocid
+  vcn_id = oci_core_vcn.vcn3.id
+}
+```
+
+## Creating a Compute using terraform
+
+Note : All the commands below should be in a single file together, because we have to run all of them together.
+
+Now for creating instance we require:
+
+## 1)	Image OCID
+
+Here for getting the image id we have to use the image id list provided by oracle by following the link:
+
+https://docs.oracle.com/en-us/iaas/images/
+
+Here we will get the details of all the images and their OCID as per the region
+
+![image](https://github.com/user-attachments/assets/33f4bf18-13de-4739-a188-40e5858da25d)
+
+We can use the OCID of whatever image we want in specific region and we will refer that OCID in our instance and the instance will use that OCID to import the respected OS into our instance.
+
+Now to use it we will write a function called “map” which is used to map a data from the source to destination.
+
+First we have to check our region, in our case region is Ashburn
+
+![image](https://github.com/user-attachments/assets/1fc813b2-b01f-45e0-a34e-920bb46dd0f1)
+
+From the list of OCID we have to select the ashburn region OCID
+
+![image](https://github.com/user-attachments/assets/ae7eac3b-a9be-4afb-9daa-d7b3096473df)
+
+And we have to run this command –
+
+```
+# Creating an image
+
+variable "instance_image_ocid" {
+  type = map
+  default = {
+      us-ashburn-1 = "ocid1.image.oc1.iad.aaaaaaaapbttbwn5jla6wrnsrugwcdvrjy2rb45jd6txptunprwh4qob7uaa"
+  }
+}
+```
+## 2)	Availability Domain(AD)
+
+For AD, we can use the “Data Source: oci_identity_availability_domain” to get the command
+
+https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/5.46/docs/d/identity_availability_domain.html
+
+We have to run this command, Here in “ad_number” we can select which AD we want to select(AD1/AD2/AD3)
+
+```
+# Selecting an Availability domain(AD)
+
+data "oci_identity_availability_domain" "ad1" {
+  compartment_id = var.compartment_ocid
+  ad_number = 3
+}
+```
+
+## 3)	VCN
+
+For VCN, we can use “Data Source: oci_core_vcns” to get the command –
+
+```
+# Creating a VCN
+
+resource "oci_core_vcn" "testvcn" {
+  # Required
+  compartment_id = var.compartment_ocid
+
+  # Optional
+  cidr_block = "10.1.0.0/16"
+  display_name = "CompleteVCN"
+  dns_label = "examplevcn"
+}
+```
+![image](https://github.com/user-attachments/assets/6cd601e8-7c7b-4c45-ac54-058601abb850)
+
+## 4)	Subnet
+
+For creating a subnet , we will use “oci_core_subnet” resource to get the command 
+
+```
+# Creating a subnet
+
+resource "oci_core_subnet" "test_subnet" {
+  # Required
+  cidr_block = "10.1.1.0/24"
+  compartment_id = var.compartment_ocid
+  vcn_id = oci_core_vcn.testvcn.id
+
+  # Optional
+  availability_domain = data.oci_identity_availability_domain.ad1.name
+  display_name = "TestSubnet"
+  route_table_id = oci_core_vcn.testvcn.default_route_table_id
+  security_list_ids = [oci_core_vcn.testvcn.default_security_list_id]
+  dhcp_options_id = oci_core_vcn.testvcn.default_dhcp_options_id
+  dns_label = "examplesubnet"
+}
+```
+![image](https://github.com/user-attachments/assets/3daf916d-0dc7-453b-bc52-820b2d42ba1a)
+
+And Oracle will create the route table and security list by default.
+
+## 5)	Instance
+
+For creating an instance , we will use “oci_core_instance” resource to get the command –
+
+First we have to provide the public key details, which is required to create an instance, so for that we will give the public key in the provider file or 
+we can store public key to any location and give the location of public key.
+```
+variable "ssh_public_key" {
+  default = "Enter the Public key here"
+}
+```
+After adding the private key details in the provider file we will refer the same in our instance code.
+
+```
+# Creating the Instance
+
+resource "oci_core_instance" "test_instance" {
+    # Required
+    availability_domain = data.oci_identity_availability_domain.ad1.name
+    compartment_id = var.compartment_ocid
+    shape = "VM.Standard.E2.1.Micro"
+
+    # Optional
+    display_name = "TestInstance"
+#>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+  # Entering the details of image
+
+  source_details {
+  #Required
+    source_type = "image"
+    source_id = var.instance_image_ocid["us-ashburn-1"]
+  }
+#>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+  # Entering VNIC Details
+
+  create_vnic_details {
+    # Optional
+    subnet_id =  oci_core_subnet.test_subnet.id
+    hostname_label = "testinstance"
+  }
+
+  # Providing the public key
+
+  metadata = {
+    ssh_authorized_keys = var.ssh_public_key
+  }
+
+  # Creating a timeout for the instance(Instance Provisioning will be cancelled after this time)
+  timeouts {
+    create = "60m"
+  }
+}
+```
+![image](https://github.com/user-attachments/assets/9946fbd4-47d1-42fc-804b-11b38717ecef)
+
+![image](https://github.com/user-attachments/assets/dfe0dcfc-ea38-4f12-a94a-d16de1e86b8e)
+
+To get the output of our Instance public key, we will add this command in the above command –
+```
+# Getting output of our Instance Public Key
+
+output "primary_ip" {
+  value = oci_core_instance.test_instance.public_ip
+}
+```
+After all these commands , we have to run “terraform plan”, we will get the above outputs and this output also –
+
+![image](https://github.com/user-attachments/assets/dc34f622-bb0a-4fce-9878-1ed23dea67c0)
+
+After that we have to run the “terraform apply” command we will get output like this –
+
+![image](https://github.com/user-attachments/assets/63d46f83-bc11-48d5-9595-b90271b523ad)
+
+Now we can see in the cloud that the VCN, subnet is created –
+
+![image](https://github.com/user-attachments/assets/4d44f66e-0052-4598-b86b-28086931586a)
+
+We can also see that the instance is created,
+
+![image](https://github.com/user-attachments/assets/20232b4e-b8da-4541-a1c3-d24a036625c1)
+
+## Terraform State List
+
+To list of all the resources that are currently tracked in the terraform state, we will run the command “terraform state list” and we will get the output like this –
+
+![image](https://github.com/user-attachments/assets/055b0476-fd6c-427b-b521-bd3611da6d72)
+
+##Terraform State Show
+
+To display the detailed information about a specific resource in the state file, we will run the command “terraform state show <resource name> “, we will get output like this –
+
+![image](https://github.com/user-attachments/assets/d06ed142-094f-4f5e-b5ab-5b8ca1d49ab3)
+
+## Terraform state mv
+
+It Moves a resource from one address to another within the state file. This is useful if we need to rename resources without recreating them, so for that we have to run the command – 
+```
+terraform state mv <source> <destination>
+```
+Example – 
+```
+terraform state mv oci_core_instance.old_instance_name oci_core_instance.new_instance_name
+```
+## Terraform state rm
+
+It Removes one or more resources from the state file. This command does not destroy the resources; it simply removes them from Terraform’s management.
+```
+terraform state rm <resource_name>
+```
+Example – 
+```
+terraform state rm oci_core_instance.test_instance
+```
+## Terraform state pull
+
+It Pulls the current state and outputs it in the JSON format.
+```
+terraform state pull > current_state.json
+```
+## Terraform state push
+
+It is used to upload a local state file to a remote backend,we can run the command –
+```
+terraform state push modified_state.json
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
