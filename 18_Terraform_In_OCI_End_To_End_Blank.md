@@ -10,8 +10,9 @@ First we have to Download the Terraform binary –
 
 Now we have to Unzip the downloaded file –
 
-~unzip terraform_1.5.5_linux_amd64.zip~
-
+```
+unzip terraform_1.5.5_linux_amd64.zip
+```
 Now we have to move the binary to a directory included in our system's PATH –
 
 ~~ sudo mv terraform /usr/local/bin/
