@@ -34,8 +34,8 @@ Now we have to create a provider file to connect to OCI
 }
 ```
 We can pass the values directly here but we will not pass the values here, we will create variables.
-
-~~ variable "tenancy_ocid"{
+```
+ variable "tenancy_ocid"{
     default="ocid1.tenancy.oc1..aaaaaaaazi6l7im6cx5jlvoekgsktdwymmeq5mg7ixgckink6o72mmbouelq"
 }
 variable "user_ocid"{
@@ -43,9 +43,9 @@ variable "user_ocid"{
 }
 variable "private_key_path"{
     default="//root//.oci//oci_api_key.pem"
-
-
-~~ }
+```
+```
+}
 variable "fingerprint"{
     default="74:49:93:38:b0:e7:51:6b:7c:e7:fa:13:88:fd:b3:ee"
 }
@@ -55,7 +55,7 @@ variable "region"{
 variable "compartment_ocid"{
     default="ocid1.tenancy.oc1..aaaaaaaazi6l7im6cx5jlvoekgsktdwymmeq5mg7ixgckink6o72mmbouelq"
 }
-
+```
 
 Note : But in real scenario we will have linux so in that case we should not create this provider file in each folder instead we have to create a common folder and paste this provider file to that folder and now we have to go in all other folders and create a soft link for this folder using ln -s command.
 This soft link will refer to the main provider file and if we make any changes in the main file it will also reflect in all other places.
@@ -63,9 +63,9 @@ This soft link will refer to the main provider file and if we make any changes i
 ## Initializing the Terraform
 
 Here we have to run “terraform init” command – 
-
-~~ terraform init
-
+```
+terraform init
+```
 ![image](https://github.com/user-attachments/assets/c30fca78-ac4d-440d-aa47-9f269b1ac265)
 
 After running this command we will see a .terraform folder and lock file(.terraform.lock.hcl) is also created and terraform will be initialized.
@@ -81,8 +81,8 @@ https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/6.0.0/docs/r/ide
 ## Creating a compartment
 
 For creating a compartment, we have to use “oci_identity_compartment” resource and create the script –
-
-~~ # Creating a compartment
+```
+# Creating a compartment
 resource "oci_identity_compartment" "my_compartment" {
   name = "tf-exmaple-compartment-new"
   description = "My new Compartment for terraform"
@@ -91,7 +91,7 @@ resource "oci_identity_compartment" "my_compartment" {
 output "compartments" {
   value = oci_identity_compartment.my_compartment.compartment_id
 }
-
+```
 Now we have to run the “terraform plan” command to preview and validate the infrastructure changes.
 
 ![image](https://github.com/user-attachments/assets/9bb6bf40-9bda-40f8-9a90-62d4871c38f9)
@@ -107,8 +107,8 @@ And we can verify from the server and we can it is created.
 ## Creating a user and password for that user
 
 For creating a user we have to use “oci_identity_user” resource and create the script –
-
-~~ # Creating a user
+```
+# Creating a user
 resource "oci_identity_user" "user1" {
   name = "tf-exmaple-user1"
   description = "My new User for terraform"
@@ -119,10 +119,10 @@ resource "oci_identity_user" "user1" {
 output "user1" {
   value = oci_identity_user.user1.name
 }
-
+```
 And for creating a password for that user, we have to use “oci_identity_ui_password” resource and create the script –
-
-~~ # Creating a password for user
+```
+# Creating a password for user
 resource "oci_identity_ui_password" "password1" {
   user_id = oci_identity_user.user1.id
 }
@@ -131,7 +131,7 @@ output "user_password" {
   sensitive = false
   value = oci_identity_ui_password.password1.password
 }
-
+```
 Now we have to run “terraform plan”, we will get this output in the last line –
 
 ![image](https://github.com/user-attachments/assets/abc1cb7b-5ae1-4ff0-8279-abe59456bce6)
