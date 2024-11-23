@@ -14,24 +14,25 @@ Now we have to Unzip the downloaded file –
 unzip terraform_1.5.5_linux_amd64.zip
 ```
 Now we have to move the binary to a directory included in our system's PATH –
-
-~~ sudo mv terraform /usr/local/bin/
-
+```
+sudo mv terraform /usr/local/bin/
+```
 Now the installation is done and we have to verify the installation – 
-
-~~ terraform -v
-
+```
+terraform -v
+```
 Creating a Provider file
 
 Now we have to create a provider file to connect to OCI
-~~ provider "oci" {
+```
+ provider "oci" {
   tenancy_ocid = var.tenancy_ocid
   user_ocid = var.user_ocid
   private_key_path = var.private_key_path
   fingerprint = var.fingerprint
   region = var.region
 }
-
+```
 We can pass the values directly here but we will not pass the values here, we will create variables.
 
 ~~ variable "tenancy_ocid"{
