@@ -4,7 +4,8 @@
 
 First we have to Download the Terraform binary –
 
-~~ wget https://releases.hashicorp.com/terraform/1.5.5/terraform_1.5.5_linux_amd64.zip ~~
+```
+ wget https://releases.hashicorp.com/terraform/1.5.5/terraform_1.5.5_linux_amd64.zip 
 
 Now we have to Unzip the downloaded file –
 
